@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Example</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="container">
+    <section class="card hero">
+        <p class="eyebrow">Spring Security Example</p>
+        <h1>인증(Authentication)과 인가(Authorization) 예제</h1>
+        <p>로그인 여부와 권한에 따라 접근 가능한 화면이 달라지도록 구성했습니다.</p>
+    </section>
+
+    <section class="card" sec:authorize="isAnonymous()">
+        <h2>현재 상태</h2>
+        <p>로그인하지 않은 상태입니다.</p>
+        <a class="button" th:href="@{/login}">로그인하러 가기</a>
+    </section>
+
+    <section class="card" sec:authorize="isAuthenticated()">
+        <h2>현재 로그인 정보</h2>
+        <p><strong>아이디:</strong> <span th:text="${username}">username</span></p>
+        <p><strong>권한:</strong> <span th:text="${authorities}">roles</span></p>
+        <div class="actions">
+            <a class="button" th:href="@{/user}">사용자 페이지</a>
+            <a class="button secondary" th:href="@{/admin}">관리자 페이지</a>
+            <form th:action="@{/logout}" method="post">
+                <button class="button danger" type="submit">로그아웃</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>테스트 계정</h2>
+        <ul class="credentials">
+            <li><strong>user / 1234</strong> : USER 권한</li>
+            <li><strong>admin / 1234</strong> : USER, ADMIN 권한</li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>
